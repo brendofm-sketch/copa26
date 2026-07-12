@@ -81,7 +81,8 @@ function applyAlbumPalette(t){
   root.style.setProperty("--album-ring1",colors[0]);
   root.style.setProperty("--album-ring2",colors[2]);
   const hasBackground=ALBUM_BACKGROUNDS.has(t.code);
-  const photo=hasBackground?`url("Fundo/${t.code}.webp")`:"none";
+  const backgroundUrl=hasBackground?new URL(`Fundo/${t.code}.webp`,document.baseURI).href:"";
+  const photo=hasBackground?`url("${backgroundUrl}")`:"none";
   root.style.setProperty("--album-photo",photo);
   root.style.setProperty("--album-photo-opacity",hasBackground?".46":"0");
   root.style.setProperty("--site-photo",hasBackground?photo:"none");

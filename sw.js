@@ -1,4 +1,4 @@
-const CACHE_NAME = "album-copa-2026-dynamic-v2-home";
+const CACHE_NAME = "album-copa-2026-dynamic-v3-backgrounds-hub";
 const CORE_ASSETS = [
   "./", "./index.html", "./album.html", "./css/home.css", "./css/base.css", "./css/animations.css",
   "./js/home.js", "./js/app.js", "./js/dynamic-ui.js", "./assets/hub/album_copa_capa.png",
