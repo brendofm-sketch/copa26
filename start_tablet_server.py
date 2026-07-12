@@ -28,7 +28,9 @@ def local_ip() -> str:
 
 
 if __name__ == "__main__":
-    with socketserver.TCPServer(("", PORT), Handler) as server:
+    with socketserver.ThreadingTCPServer(("", PORT), Handler) as server:
+        server.daemon_threads = True
+        server.allow_reuse_address = True
         ip = local_ip()
         print("Album da Copa 2026 Dinamico")
         print(f"Computador: http://localhost:{PORT}/index.html")
