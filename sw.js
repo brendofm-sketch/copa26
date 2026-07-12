@@ -1,7 +1,8 @@
-const CACHE_NAME = "album-copa-2026-dynamic-v1";
+const CACHE_NAME = "album-copa-2026-dynamic-v2-home";
 const CORE_ASSETS = [
-  "./", "./index.html", "./css/base.css", "./css/animations.css",
-  "./js/app.js", "./js/dynamic-ui.js", "./manifest.webmanifest",
+  "./", "./index.html", "./album.html", "./css/home.css", "./css/base.css", "./css/animations.css",
+  "./js/home.js", "./js/app.js", "./js/dynamic-ui.js", "./assets/hub/album_copa_capa.png",
+  "./assets/hub/icone_amigos.png", "./assets/videos/home_background.mp4", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png"
 ];
 self.addEventListener("install", event => event.waitUntil(

@@ -1,234 +1,25 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071a33">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Copa 2026 Dinâmico">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>Álbum Copa 2026 Dinâmico</title>
-<meta name="description" content="Álbum digital e interativo de figurinhas da Copa 2026.">
-<meta name="app-build" content="dynamic-v1">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/animations.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#061928"><meta name="description" content="Início do Álbum da Copa do Mundo 2026.">
+  <title>Álbum da Copa do Mundo</title>
+  <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-<div class="topbar">
-  <div class="logo"><div class="cup">🏆</div><span><span class="small">ÁLBUM INTERATIVO</span><span class="big">COPA 2026</span></span></div>
-  <div class="nav" aria-label="Navegação principal">
-    <button class="active" data-tab="album" onclick="setView('album')">📕 Álbum</button>
-    <button data-tab="trades" onclick="setView('trades')">🔁 Trocas</button>
-    <button data-tab="friends" onclick="setView('friends')">👥 Amigos</button>
-    <button data-tab="stats" onclick="setView('stats')">📊 Estatísticas</button>
-    <button data-tab="control" onclick="setView('control')">📋 Controle</button>
-  </div>
-  <button id="installBtn" style="display:none" onclick="installApp()">📲 Instalar</button>
-  <span class="dynamic-badge" aria-label="Versão dinâmica">✨ DINÂMICO</span>
-  <button id="cloudBtn" class="auth-pill" onclick="openAuth()">☁️ Entrar</button>
-  <button id="profileBtn" class="auth-pill" onclick="openSettings()">⚙️ Perfil</button>
-</div>
-
-<div class="app">
-  <aside class="sidebar">
-    <div class="sidebar-head">
-      <h3>PAÍSES E ESPECIAIS</h3>
-      <button id="countryViewBtn" class="view-toggle" onclick="toggleCountryView()">🏳️ Bandeiras</button>
-    </div>
-    <input id="search" class="search" placeholder="Buscar país ou especial..." oninput="renderCountries()">
-    <div id="countryList" class="country-list"></div>
-    <button style="width:100%;margin-top:14px" onclick="showAllCountries()">Ver todos os países</button>
-  </aside>
-
-  <main class="main-card">
-    <div class="hero">
-      <div class="team-title">
-        <div id="bigFlag" class="bigflag"></div>
-        <div><h1 id="teamName">BRASIL</h1><p>Confederação: <b id="confed">CONMEBOL</b> &nbsp; | &nbsp; imagens premium externas + fallback em desenho</p></div>
-      </div>
-      <div class="summary">
-        <div class="sum have"><b id="sHave">0</b>Tenho</div>
-        <div class="sum miss"><b id="sMiss">0</b>Faltam</div>
-        <div class="sum dup"><b id="sDup">0</b>Repetidas</div>
-        <div class="sum"><b id="sPct">0%</b>Completo</div>
-      </div>
-    </div>
-
-    <div class="album-wrap"><div class="album-page"><div id="grid" class="grid"></div></div></div>
-
-    <div class="bottom-actions">
-      <div class="action-card"><button class="green" onclick="markCurrentAll()">✅ Marcar todos como tenho</button><small>Marca todas as figurinhas do país aberto</small></div>
-      <div class="action-card"><button class="red" onclick="clearCurrentTeam()">🧹 Remover todos</button><small>Zera somente o país aberto</small></div>
-      <div class="action-card"><button class="yellow" onclick="clearCurrentTeamDuplicates()">🔁 Retirar todas as repetidas</button><small>Mantém 1 de cada figurinha deste país</small></div>
-    </div>
+  <main class="home" aria-label="Início do aplicativo">
+    <video class="home-video" autoplay muted loop playsinline poster="assets/hub/album_copa_capa.png" aria-hidden="true"><source src="assets/videos/home_background.mp4" type="video/mp4"></video>
+    <div class="home-shade" aria-hidden="true"></div><div class="home-lights" aria-hidden="true"></div>
+    <header class="home-title"><span class="trophy" aria-hidden="true">🏆</span><div><span class="eyebrow">MINHA COLEÇÃO 2026</span><h1>Álbum da Copa do Mundo</h1></div></header>
+    <section class="hub" aria-label="Menu principal">
+      <button class="hub-card side-card trade-card" type="button" aria-label="Trocas"><span class="card-label">TROCAS</span><span class="trade-visual" aria-hidden="true"><img src="figurinhas/CC_01.webp" alt=""><b>⇄</b></span></button>
+      <a class="hub-card album-card" href="album.html" aria-label="Abrir Álbum"><span class="card-label">ÁLBUM</span><span class="album-book"><img src="assets/hub/album_copa_capa.png" alt="Capa do Álbum da Copa 2026"><span class="open-badge">ABRIR</span></span></a>
+      <button class="hub-card side-card friends-card" type="button" aria-label="Amigos"><span class="card-label">AMIGOS</span><span class="friends-visual" aria-hidden="true"><img src="assets/hub/icone_amigos.png" alt=""></span></button>
+    </section>
+    <div><div class="hub-dots" aria-hidden="true"><i></i><i class="active"></i><i></i></div><p class="home-hint">Clique no álbum para abrir sua coleção</p></div>
+    <output id="homeNotice" class="home-notice" aria-live="polite"></output>
+    <footer class="home-footer"><span>⚽ COPA 2026</span><span class="live-status"><i></i> ÁLBUM ONLINE</span></footer>
   </main>
-
-  <aside class="rightbar">
-    <button id="rightbarToggle" class="right-toggle" onclick="toggleRightbar()" title="Mostrar ou esconder resumo">⟩</button>
-    <div class="right-content">
-      <h3 class="panel-title">RESUMO DA COLEÇÃO</h3>
-      <div class="stats-card">
-        <div class="row"><span>✅ Tenho</span><b id="tHave">0</b></div>
-        <div class="row"><span>❌ Faltam</span><b id="tMiss">0</b></div>
-        <div class="row"><span>🔁 Repetidas</span><b id="tDup">0</b></div>
-        <p>Progresso geral</p><div class="progress"><span id="gBar"></span></div>
-      </div>
-      <h3 class="panel-title" style="margin-top:20px">REPETIDAS <span id="dupTotal" style="float:right;background:#0f6fff;color:white;border-radius:99px;padding:4px 10px">0</span></h3>
-      <div id="dupesGrid" class="dupes-grid"></div>
-      <button style="width:100%;margin-top:12px" onclick="openTrades()">Ver todas repetidas</button>
-      <button class="red" style="width:100%;margin-top:10px" onclick="clearDuplicatesOnly()">Limpar somente repetidas</button>
-    </div>
-  </aside>
-</div>
-
-<div id="tradesModal" class="modal"><div class="sheet">
-  <div class="sheet-head"><h2>🔁 Repetidas e Backup</h2><button class="close" onclick="closeTrades()">×</button></div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-    <button onclick="exportJSON()">💾 Exportar JSON</button>
-    <label class="filebtn">📂 Importar JSON<input type="file" accept=".json" onchange="importJSON(event)"></label>
-    <button class="auth-pill" onclick="openAuth()">☁️ Conta e sincronização</button>
-    <button class="red" onclick="clearDuplicatesOnly()">Limpar somente repetidas</button>
-    <button class="red" onclick="resetAll()">Limpar tudo</button>
-  </div>
-  <div id="tradeList"></div>
-  <div class="cloud-card">
-    <div class="cloud-status"><span id="tradeCloudDot" class="sync-dot"></span><span id="tradeCloudStatus">Entre na conta para comparar trocas.</span></div>
-    <div id="cloudTrades"></div>
-  </div>
-  <h3>Anotações de troca</h3><textarea id="notes" placeholder="Ex: Trocar BRA 14 por ARG 16..."></textarea>
-</div></div>
-
-<div id="authModal" class="modal"><div class="sheet">
-  <div class="sheet-head"><h2>☁️ Conta e sincronização</h2><button class="close" onclick="closeAuth()">×</button></div>
-  <div class="cloud-card">
-    <div class="cloud-status"><span id="authCloudDot" class="sync-dot"></span><span id="authStatus">Carregando...</span></div>
-  </div>
-  <div class="auth-grid">
-    <label>Usuário ou e-mail<input id="authLogin" autocomplete="username" placeholder="Ex: BeGames ou email@exemplo.com"></label>
-    <label>E-mail para criar conta<input id="authEmail" type="email" autocomplete="email" placeholder="email@exemplo.com"></label>
-    <label>Senha<input id="authPassword" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres"></label>
-    <label id="newPasswordBox" style="display:none">Nova senha<input id="newPassword" type="password" autocomplete="new-password" placeholder="Nova senha"></label>
-  </div>
-  <div class="cloud-actions">
-    <button class="green" onclick="signIn()">Entrar</button>
-    <button onclick="signUp()">Criar conta</button>
-    <button class="gray" onclick="sendPasswordReset()">Esqueci minha senha</button>
-    <button id="updatePasswordBtn" class="yellow" style="display:none" onclick="updatePassword()">Salvar nova senha</button>
-    <button class="gray" onclick="signOut()">Sair</button>
-  </div>
-</div></div>
-
-<div id="friendsModal" class="modal"><div class="sheet friends-sheet">
-  <div class="sheet-head"><h2>👥 Amigos</h2><button class="close" onclick="closeFriends()">×</button></div>
-  <div class="cloud-card">
-    <div class="cloud-status"><span id="friendsCloudDot" class="sync-dot"></span><span id="friendsStatus">Entre na conta para usar amigos.</span></div>
-    <div class="friend-add">
-      <input id="friendUsername" placeholder="Nome de usuário do amigo">
-      <button onclick="addFriendByUsername()">Adicionar amigo</button>
-    </div>
-  </div>
-  <div class="friends-grid">
-    <div class="friend-list">
-      <div class="friend-tabs">
-        <button id="friendsTabList" class="friend-tab active" onclick="setFriendsPanel('friends')">Amigos <span id="friendsCount" class="friend-badge">0</span></button>
-        <button id="friendsTabRequests" class="friend-tab" onclick="setFriendsPanel('requests')">Solicitações <span id="requestsCount" class="friend-badge">0</span></button>
-      </div>
-      <div id="friendsPanelList" class="friend-panel active">
-        <div id="friendsList"><div class="empty-state">Carregando amigos...</div></div>
-      </div>
-      <div id="friendsPanelRequests" class="friend-panel">
-        <div id="friendRequests"><div class="empty-state">Nenhuma solicitação no momento.</div></div>
-      </div>
-    </div>
-    <div id="friendProfile" class="friend-profile">
-      <div class="empty-state">Selecione um amigo para ver perfil, mensagens e trocas possíveis.</div>
-    </div>
-  </div>
-</div></div>
-
-<div id="settingsModal" class="modal"><div class="sheet friends-sheet">
-  <div class="sheet-head"><h2>⚙️ Configurações do usuário</h2><button class="close" onclick="closeSettings()">×</button></div>
-  <div class="cloud-card">
-    <div class="cloud-status"><span id="settingsDot" class="sync-dot"></span><span id="settingsStatus">Entre na conta para salvar seu perfil.</span></div>
-  </div>
-  <div class="settings-grid">
-    <label>Nome de usuário<input id="settingsUsername" placeholder="Ex: bernardo10"></label>
-  </div>
-  <h3>Imagem de perfil</h3>
-  <div id="avatarGrid" class="avatar-grid"></div>
-  <div class="cloud-actions">
-    <button class="green" onclick="saveSettings()">Salvar configurações</button>
-    <button class="auth-pill" onclick="syncNow()">Sincronizar</button>
-    <button onclick="exportTransferCode()">Exportar código</button>
-    <button onclick="importTransferCode()">Importar álbum</button>
-    <button class="red" onclick="signOut()">Sair</button>
-    <button class="gray" onclick="closeSettings()">Fechar</button>
-  </div>
-</div></div>
-
-<div id="helpModal" class="modal"><div class="sheet">
-  <div class="sheet-head"><h2>📁 Como usar imagens premium</h2><button class="close" onclick="closeHelp()">×</button></div>
-  <div class="pathbox">
-    Crie uma pasta chamada <b>figurinhas</b> no mesmo local deste HTML.<br>
-    Salve as artes premium neste padrão:<br><br>
-    <b>figurinhas/BRA_01.webp</b><br>
-    <b>figurinhas/BRA_02.webp</b><br>
-    <b>figurinhas/ARG_01.webp</b><br><br>
-    Também funciona com PNG/JPG se você alterar a extensão no código. Por padrão está em <b>.webp</b>.<br><br>
-    Para usar como app no tablet, rode <b>python start_tablet_server.py</b> no computador, abra o endereço mostrado no tablet e use a opção de instalar/adicionar à tela inicial.
-  </div>
-  <p>O HTML carrega a imagem premium mesmo quando a figurinha ainda está faltando; nesse caso ela aparece esmaecida para ajudar na conferência do álbum físico.</p>
-</div></div>
-
-<div id="statsModal" class="modal"><div class="sheet">
-  <div class="sheet-head"><h2>📊 Estatísticas</h2><button class="close" onclick="closeStats()">×</button></div>
-  <div id="statsList"></div>
-</div></div>
-
-<div id="controlModal" class="modal"><div class="sheet control-sheet">
-  <div class="sheet-head"><h2>📋 Controle de figurinhas</h2><button class="close" onclick="closeControl()">×</button></div>
-  <div class="control-actions">
-    <button id="controlAllBtn" class="gray" onclick="setControlMode('all')">📋 Geral</button>
-    <button id="controlMissingBtn" class="yellow" onclick="setControlMode('missing')">🔎 Só faltantes</button>
-    <button onclick="exportControlList()">📄 Exportar controle</button>
-    <button onclick="exportMissing()">🔎 Exportar faltantes</button>
-    <button class="red" onclick="clearCurrentTeam()">🧹 Apagar país atual</button>
-    <button class="red" onclick="clearDuplicatesOnly()">🔁 Limpar repetidas</button>
-    <button class="red" onclick="clearOwnedOnly()">🗑️ Apagar todas marcadas</button>
-    <button onclick="window.print()">🖨️ Imprimir</button>
-  </div>
-  <div class="control-legend">
-    <span><i class="swatch have"></i>Tenho</span>
-    <span><i class="swatch miss"></i>Falta</span>
-    <span><i class="swatch dup"></i>Repetida</span>
-    <span>Clique em um número para alternar tenho/falta.</span>
-  </div>
-  <div id="missingFilterBox" class="missing-filter"><input id="missingSearch" placeholder="Buscar faltante por código, nome, país ou posição..." oninput="renderControl()"></div>
-  <div class="control-table-wrap"><div id="controlList"></div></div>
-</div></div>
-
-<div id="stickerModal" class="modal" onclick="closeStickerPreview()"><div class="sheet preview-sheet" onclick="event.stopPropagation()">
-  <button class="close preview-close" aria-label="Fechar visualização" onclick="closeStickerPreview()">×</button>
-  <div id="previewFrame" class="preview-frame"><span id="previewQty" class="preview-qty"></span><img id="previewImg" alt="Figurinha ampliada"></div>
-  <div class="preview-info">
-    <div class="sheet-head"><h2 id="previewCode">BRA00</h2></div>
-    <h2 id="previewName">Jogador</h2>
-    <p id="previewMeta">Seleção · posição</p>
-    <div class="preview-actions">
-      <button class="green primary-action" id="previewHaveBtn" onclick="previewToggleOwned()">Tenho</button>
-      <button class="yellow secondary-action" onclick="previewAddDup()">+ Repetida</button>
-      <button class="gray close-action" onclick="closeStickerPreview()">Fechar</button>
-    </div>
-  </div>
-</div></div>
-
-<div id="toast" class="toast"></div>
-
-<script src="js/app.js"></script>
-<script src="js/dynamic-ui.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>
-
-

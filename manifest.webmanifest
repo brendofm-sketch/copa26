@@ -1,7 +1,7 @@
 {
   "name": "Álbum Copa 2026 Dinâmico",
   "short_name": "Copa Dinâmico",
-  "description": "Álbum digital e interativo de figurinhas da Copa 2026.",
+  "description": "Home e álbum digital interativo de figurinhas da Copa 2026.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

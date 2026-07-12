@@ -8,10 +8,12 @@ Versão independente e animada do Álbum da Copa 2026. O projeto original não �
 python start_tablet_server.py
 ```
 
-Abra o endereço informado pelo servidor. A entrada da aplicação é `index.html`.
+Abra o endereço informado pelo servidor. `index.html` é a Home animada e `album.html` contém o álbum funcional.
 
 ## Estrutura
 
+- `index.html`, `css/home.css` e `js/home.js`: Home inspirada no hub mobile.
+- `album.html`: aplicação completa do álbum.
 - `css/base.css`: estilos herdados da aplicação funcional.
 - `css/animations.css`: movimento, transições e acessibilidade de animações.
 - `js/app.js`: regras do álbum, armazenamento e integração em nuvem.
