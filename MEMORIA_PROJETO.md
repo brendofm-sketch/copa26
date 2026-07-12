@@ -11,7 +11,8 @@ Projeto criado como cópia independente em 12/07/2026. Não editar o projeto irm
 - Imagens e códigos das figurinhas preservados, inclusive FWC e CC.
 - Chaves locais prefixadas com `albumDynamic`/`albumCopaDynamicV1`.
 - Cache PWA próprio: `album-copa-2026-dynamic-v3-backgrounds-hub`.
-- O álbum possui botão no topo para voltar ao Hub e resolve os fundos com URL absoluta baseada na página, evitando quebra após a separação do CSS.
+- O álbum possui botão `Início` no topo e resolve os fundos com URL absoluta baseada na página, evitando quebra após a separação do CSS.
+- O preview possui avanço global para a próxima figurinha e animações distintas de colar/descolar antes de atualizar a coleção.
 - Respeitar `prefers-reduced-motion`.
 - Supabase permanece compatível com a coleção já associada à conta autenticada.
 

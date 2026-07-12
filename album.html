@@ -13,11 +13,12 @@
 <meta name="app-build" content="dynamic-v1">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/preview-animations.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="topbar">
-  <a class="hub-return" href="index.html" aria-label="Voltar ao Hub principal">← <span>Hub</span></a>
+  <a class="hub-return" href="index.html" aria-label="Voltar ao Início">← <span>Início</span></a>
   <div class="logo"><div class="cup">🏆</div><span><span class="small">ÁLBUM INTERATIVO</span><span class="big">COPA 2026</span></span></div>
   <div class="nav" aria-label="Navegação principal">
     <button class="active" data-tab="album" onclick="setView('album')">📕 Álbum</button>
@@ -220,6 +221,7 @@
     <div class="preview-actions">
       <button class="green primary-action" id="previewHaveBtn" onclick="previewToggleOwned()">Tenho</button>
       <button class="yellow secondary-action" onclick="previewAddDup()">+ Repetida</button>
+      <button class="next-action" id="previewNextBtn" onclick="previewNextSticker()">Próxima →</button>
       <button class="gray close-action" onclick="closeStickerPreview()">Fechar</button>
     </div>
   </div>

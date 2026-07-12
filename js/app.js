@@ -13,6 +13,7 @@ const ROLE_OVERRIDES = {"ALG01": "ESCUDO", "ALG02": "GOLEIRO", "ALG03": "DEFENSO
 let db = JSON.parse(localStorage.getItem("albumCopaDynamicV1") || '{"stickers":{},"notes":""}');
 let current = "BRA";
 let previewSticker = null;
+let previewAnimating = false;
 let controlMode = "all";
 let countryViewMode = localStorage.getItem("albumDynamicCountryViewMode") || "list";
 let rightbarCollapsed = localStorage.getItem("albumDynamicRightbarCollapsed") === "1";
@@ -230,17 +231,47 @@ function closeStickerPreview(){document.getElementById("stickerModal").classList
 function refreshPreview(){
   if(previewSticker) openStickerPreview(previewSticker.code,previewSticker.n);
 }
-function previewToggleOwned(){
-  if(!previewSticker) return;
-  toggleSticker(previewSticker.code,previewSticker.n);
+async function previewToggleOwned(){
+  if(!previewSticker || previewAnimating) return;
+  previewAnimating=true;
+  const {code,n}=previewSticker;
+  const wasOwned=get(code,n).qty>0;
+  const frame=document.getElementById("previewFrame");
+  const buttons=document.querySelectorAll("#stickerModal .preview-actions button");
+  buttons.forEach(button=>button.disabled=true);
+  frame.classList.remove("is-pasting","is-peeling");
+  void frame.offsetWidth;
+  frame.classList.add(wasOwned?"is-peeling":"is-pasting");
+  await new Promise(resolve=>setTimeout(resolve,wasOwned?620:760));
+  toggleSticker(code,n);
   if(document.getElementById("controlModal").classList.contains("open")) renderControl();
   refreshPreview();
+  frame.classList.remove("is-pasting","is-peeling");
+  buttons.forEach(button=>button.disabled=false);
+  previewAnimating=false;
 }
 function previewAddDup(){
-  if(!previewSticker) return;
+  if(!previewSticker || previewAnimating) return;
   addDup(previewSticker.code,previewSticker.n);
   if(document.getElementById("controlModal").classList.contains("open")) renderControl();
   refreshPreview();
+}
+function previewNextSticker(){
+  if(!previewSticker || previewAnimating) return;
+  const all=GROUPS.flatMap(group=>group.slots.map(slot=>({code:group.code,n:slot.n})));
+  const index=all.findIndex(item=>item.code===previewSticker.code&&item.n===previewSticker.n);
+  const next=all[(index+1+all.length)%all.length];
+  if(!next) return;
+  const frame=document.getElementById("previewFrame");
+  previewAnimating=true;
+  frame.classList.add("preview-switch-out");
+  setTimeout(()=>{
+    if(next.code!==current){current=next.code;renderAlbum();renderCountries();}
+    openStickerPreview(next.code,next.n);
+    frame.classList.remove("preview-switch-out");
+    frame.classList.add("preview-switch-in");
+    setTimeout(()=>{frame.classList.remove("preview-switch-in");previewAnimating=false;},320);
+  },220);
 }
 
 function stats(){
