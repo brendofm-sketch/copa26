@@ -24,5 +24,6 @@ Os dados locais usam chaves próprias desta versão. A sincronização autentica
 
 ## Produção
 
-- Site: https://brendofm-sketch.github.io/copa26/
+- Site principal: https://albumcopa26.pages.dev/
+- Espelho GitHub Pages: https://brendofm-sketch.github.io/copa26/
 - Backend, autenticação e sincronização: Supabase (`gjtrxzczvbtvftjqdmah`).

@@ -21,6 +21,7 @@ Projeto criado como cópia independente em 12/07/2026. Não editar o projeto irm
 - Respeitar `prefers-reduced-motion`.
 - Supabase permanece compatível com a coleção já associada à conta autenticada.
 - Publicação da versão dinâmica: `https://brendofm-sketch.github.io/copa26/`; o site fica no GitHub Pages e usa o Supabase `gjtrxzczvbtvftjqdmah` para backend, Auth e sincronização.
+- URL principal curta: `https://albumcopa26.pages.dev/`, publicada no Cloudflare Pages a partir do mesmo repositório `brendofm-sketch/copa26`. O GitHub Pages permanece como espelho.
 
 ## Validação mínima
 
