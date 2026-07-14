@@ -17,6 +17,7 @@ Projeto criado como cópia independente em 12/07/2026. Não editar o projeto irm
 - HTML, CSS e JavaScript usam rede primeiro no service worker e versionamento de URL para impedir que o cache esconda novas animações. Em redução de movimento, a abertura é mais curta, mas continua visível.
 - A imagem `assets/hub/album_aberto.png`, fornecida pelo usuário, ocupa a página dupla durante a abertura e permanece como cortina visual na chegada ao álbum.
 - A abertura segue a lógica A4→A3: a capa conserva o tamanho de uma página à direita, gira 180° pela lombada central e revela a página dupla somente para a esquerda, sem cortar ou esticar o álbum aberto.
+- Na primeira abertura de `album.html` por sessão, topo, laterais e conteúdo entram lentamente de fora para o centro. `css/professional.css` reduz bordas rígidas e integra painéis ao fundo com transparência, blur e sombras suaves.
 - Respeitar `prefers-reduced-motion`.
 - Supabase permanece compatível com a coleção já associada à conta autenticada.
 

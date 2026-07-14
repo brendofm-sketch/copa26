@@ -1,6 +1,7 @@
 (() => {
   "use strict";
-  if (sessionStorage.getItem("albumDynamicEntering") === "1") {
+  const enteringFromHome = sessionStorage.getItem("albumDynamicEntering") === "1";
+  if (enteringFromHome) {
     sessionStorage.removeItem("albumDynamicEntering");
     document.body.classList.add("album-arriving");
     const curtain = document.createElement("div");
@@ -8,6 +9,14 @@
     curtain.innerHTML = "<i></i><span>ÁLBUM DA COPA 2026</span>";
     document.body.appendChild(curtain);
     setTimeout(() => { curtain.remove(); document.body.classList.remove("album-arriving"); }, 1050);
+  }
+  if (sessionStorage.getItem("albumDynamicFirstLoadV9") !== "1") {
+    sessionStorage.setItem("albumDynamicFirstLoadV9", "1");
+    setTimeout(() => {
+      document.documentElement.classList.remove("album-first-pending");
+      document.body.classList.add("album-first-load");
+      setTimeout(() => document.body.classList.remove("album-first-load"), 2600);
+    }, enteringFromHome ? 720 : 60);
   }
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let previousPercent = Number.parseInt(document.getElementById("sPct")?.textContent, 10) || 0;
