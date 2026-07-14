@@ -1,8 +1,8 @@
-const CACHE_NAME = "album-copa-2026-dynamic-v7-open-spread";
+const CACHE_NAME = "album-copa-2026-dynamic-v8-a4-a3-opening";
 const CORE_ASSETS = [
-  "./", "./index.html", "./album.html", "./css/home.css?v=6", "./css/home-transition.css?v=7",
+  "./", "./index.html", "./album.html", "./css/home.css?v=6", "./css/home-transition.css?v=8",
   "./css/base.css", "./css/animations.css?v=6", "./css/preview-animations.css?v=6", "./css/arrival.css?v=7",
-  "./js/home.js?v=7", "./js/app.js", "./js/dynamic-ui.js?v=7", "./assets/hub/album_copa_capa.png", "./assets/hub/album_aberto.png",
+  "./js/home.js?v=8", "./js/app.js", "./js/dynamic-ui.js?v=7", "./assets/hub/album_copa_capa.png", "./assets/hub/album_aberto.png",
   "./assets/hub/icone_amigos.png", "./assets/videos/home_background.mp4", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png"
 ];
