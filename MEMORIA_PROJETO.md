@@ -14,6 +14,7 @@ Projeto criado como cópia independente em 12/07/2026. Não editar o projeto irm
 - O álbum possui botão `Início` no topo e resolve os fundos com URL absoluta baseada na página, evitando quebra após a separação do CSS.
 - O preview possui avanço global para a próxima figurinha e animações distintas de colar/descolar antes de atualizar a coleção.
 - Ao abrir o Álbum pela Home, a capa gira em 3D, as páginas se expandem e uma página de chegada revela a interface. A transição respeita `prefers-reduced-motion`.
+- HTML, CSS e JavaScript usam rede primeiro no service worker e versionamento de URL para impedir que o cache esconda novas animações. Em redução de movimento, a abertura é mais curta, mas continua visível.
 - Respeitar `prefers-reduced-motion`.
 - Supabase permanece compatível com a coleção já associada à conta autenticada.
 

@@ -2,7 +2,6 @@
   "use strict";
   const notice = document.getElementById("homeNotice");
   const albumLink = document.querySelector(".album-card");
-  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let timer;
   let opening = false;
   function show(message) {
@@ -10,7 +9,7 @@
     timer = setTimeout(() => notice.classList.remove("show"), 2200);
   }
   function openAlbum(event) {
-    if (!albumLink || opening || reduceMotion) return;
+    if (!albumLink || opening) return;
     event.preventDefault(); opening = true;
     const book = albumLink.querySelector(".album-book");
     const cover = book.querySelector("img");
