@@ -160,7 +160,7 @@ site_url = "https://albumcopa26.pages.dev/"
 # The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
 # external_url = ""
 # A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
-additional_redirect_urls = ["https://albumcopa26.pages.dev/", "https://albumcopa26.pages.dev/index.html", "https://albumcopa26.pages.dev/album.html", "https://brendofm-sketch.github.io/copa26/", "https://brendofm-sketch.github.io/copa26/index.html", "https://brendofm-sketch.github.io/copa26/album.html", "https://brendofm-sketch.github.io/Album_Bernardo/", "https://brendofm-sketch.github.io/Album_Bernardo/album_copa_2026_premium_imagens_externas.html"]
+additional_redirect_urls = ["https://albumcopa26.pages.dev/", "https://albumcopa26.pages.dev/index.html", "https://albumcopa26.pages.dev/album", "https://albumcopa26.pages.dev/album.html", "https://brendofm-sketch.github.io/copa26/", "https://brendofm-sketch.github.io/copa26/index.html", "https://brendofm-sketch.github.io/copa26/album.html", "https://brendofm-sketch.github.io/Album_Bernardo/", "https://brendofm-sketch.github.io/Album_Bernardo/album_copa_2026_premium_imagens_externas.html"]
 # How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
 jwt_expiry = 3600
 # JWT issuer URL. If not set, defaults to auth.external_url.

@@ -1,4 +1,4 @@
-const CACHE_NAME = "album-copa-2026-dynamic-v9-professional-entry";
+const CACHE_NAME = "album-copa-2026-dynamic-v10-cloudflare-route";
 const CORE_ASSETS = [
   "./", "./index.html", "./album.html", "./css/home.css?v=6", "./css/home-transition.css?v=8",
   "./css/base.css", "./css/animations.css?v=6", "./css/preview-animations.css?v=6", "./css/arrival.css?v=7", "./css/professional.css?v=9",
@@ -14,13 +14,15 @@ self.addEventListener("activate", event => event.waitUntil(
 ));
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
+  const requestUrl = new URL(event.request.url);
+  const navigationFallback = /\/album(?:\.html)?$/.test(requestUrl.pathname) ? "./album.html" : "./index.html";
   const liveFirst = event.request.mode === "navigate" || ["document", "script", "style"].includes(event.request.destination);
   if (liveFirst) {
     event.respondWith(fetch(event.request).then(response => {
       const copy = response.clone();
       caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
       return response;
-    }).catch(() => caches.match(event.request).then(cached => cached || caches.match(event.request.mode === "navigate" ? "./index.html" : event.request))));
+    }).catch(() => caches.match(event.request).then(cached => cached || caches.match(event.request.mode === "navigate" ? navigationFallback : event.request))));
     return;
   }
   event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
