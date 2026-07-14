@@ -20,6 +20,7 @@ Projeto criado como cópia independente em 12/07/2026. Não editar o projeto irm
 - Na primeira abertura de `album.html` por sessão, topo, laterais e conteúdo entram lentamente de fora para o centro. `css/professional.css` reduz bordas rígidas e integra painéis ao fundo com transparência, blur e sombras suaves.
 - Respeitar `prefers-reduced-motion`.
 - Supabase permanece compatível com a coleção já associada à conta autenticada.
+- Publicação da versão dinâmica: `https://brendofm-sketch.github.io/copa26/`; o site fica no GitHub Pages e usa o Supabase `gjtrxzczvbtvftjqdmah` para backend, Auth e sincronização.
 
 ## Validação mínima
 

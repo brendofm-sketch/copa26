@@ -21,3 +21,8 @@ Abra o endereço informado pelo servidor. `index.html` é a Home animada e `albu
 - `figurinhas/`, `bandeiras/`, `Fundo/` e `Avatares/`: recursos locais preservados.
 
 Os dados locais usam chaves próprias desta versão. A sincronização autenticada continua usando a mesma coleção do usuário no Supabase.
+
+## Produção
+
+- Site: https://brendofm-sketch.github.io/copa26/
+- Backend, autenticação e sincronização: Supabase (`gjtrxzczvbtvftjqdmah`).
