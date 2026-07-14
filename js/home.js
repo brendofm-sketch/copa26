@@ -14,12 +14,13 @@
     const book = albumLink.querySelector(".album-book");
     const cover = book.querySelector("img");
     const rect = book.getBoundingClientRect();
-    const tx = innerWidth / 2 - (rect.left + rect.width / 2);
-    const ty = innerHeight / 2 - (rect.top + rect.height / 2);
-    const zoom = Math.min((innerWidth * .68) / rect.width, (innerHeight * .78) / rect.height);
+    const openWidth = Math.min(innerWidth * .92, innerHeight * .86 * 1.5);
+    const openHeight = openWidth / 1.5;
+    const openLeft = (innerWidth - openWidth) / 2;
+    const openTop = (innerHeight - openHeight) / 2;
     const scene = document.createElement("div");
     scene.className = "album-transition";
-    scene.style.cssText = `left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px;--open-x:${tx}px;--open-y:${ty}px;--open-zoom:${zoom}`;
+    scene.style.cssText = `left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px;--open-left:${openLeft}px;--open-top:${openTop}px;--open-width:${openWidth}px;--open-height:${openHeight}px`;
     scene.innerHTML = `<div class="transition-pages"><i></i><i></i><i></i><span>ÁLBUM DA COPA 2026</span></div><div class="transition-cover"><img src="${cover.src}" alt=""></div>`;
     const veil = document.createElement("div"); veil.className = "album-transition-veil";
     document.body.append(veil, scene); document.body.classList.add("opening-album");
