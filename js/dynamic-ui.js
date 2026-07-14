@@ -1,5 +1,14 @@
 (() => {
   "use strict";
+  if (sessionStorage.getItem("albumDynamicEntering") === "1") {
+    sessionStorage.removeItem("albumDynamicEntering");
+    document.body.classList.add("album-arriving");
+    const curtain = document.createElement("div");
+    curtain.className = "album-arrival-curtain";
+    curtain.innerHTML = "<i></i><span>ÁLBUM DA COPA 2026</span>";
+    document.body.appendChild(curtain);
+    setTimeout(() => { curtain.remove(); document.body.classList.remove("album-arriving"); }, 1050);
+  }
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let previousPercent = Number.parseInt(document.getElementById("sPct")?.textContent, 10) || 0;
   let toastTimer;

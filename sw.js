@@ -1,6 +1,6 @@
-const CACHE_NAME = "album-copa-2026-dynamic-v4-sticker-motion";
+const CACHE_NAME = "album-copa-2026-dynamic-v5-opening-transition";
 const CORE_ASSETS = [
-  "./", "./index.html", "./album.html", "./css/home.css", "./css/base.css", "./css/animations.css", "./css/preview-animations.css",
+  "./", "./index.html", "./album.html", "./css/home.css", "./css/home-transition.css", "./css/base.css", "./css/animations.css", "./css/preview-animations.css", "./css/arrival.css",
   "./js/home.js", "./js/app.js", "./js/dynamic-ui.js", "./assets/hub/album_copa_capa.png",
   "./assets/hub/icone_amigos.png", "./assets/videos/home_background.mp4", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png"
